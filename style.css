@@ -1,0 +1,103 @@
+/* Reset & body */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Body with animated dark tech background */
+body {
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0d1117; /* dark base */
+    background: radial-gradient(circle at 10% 20%, #1b1f2a, #0d1117 80%), 
+                repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 10px);
+    background-size: cover;
+    animation: moveBackground 30s linear infinite;
+}
+
+/* Background animation */
+@keyframes moveBackground {
+    0% {
+        background-position: 0 0, 0 0;
+    }
+    50% {
+        background-position: 200px 200px, 200px -200px;
+    }
+    100% {
+        background-position: 0 0, 0 0;
+    }
+}
+
+/* Stopwatch container */
+.container {
+    background-color: rgba(0, 0, 0, 0.7); /* semi-transparent overlay */
+    padding: 30px;
+    border-radius: 15px;
+    width: 350px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0,0,0,0.7);
+}
+
+/* Title */
+h1 {
+    margin-bottom: 20px;
+    color: #e0e0e0; /* subtle light gray */
+}
+
+/* Stopwatch display with pulsing glow */
+.display {
+    font-size: 2.5rem;
+    margin: 20px 0;
+    padding: 15px;
+    border-radius: 15px;
+    color: #cbd5e1; /* soft glow */
+    text-shadow: 0 0 5px #cbd5e1, 0 0 10px #cbd5e1;
+    background-color: rgba(20, 20, 20, 0.6);
+    border: 2px solid #334155;
+    animation: glowPulse 2s ease-in-out infinite;
+}
+
+/* Glow pulse animation */
+@keyframes glowPulse {
+    0%, 100% {
+        text-shadow: 0 0 5px #cbd5e1, 0 0 10px #cbd5e1;
+    }
+    50% {
+        text-shadow: 0 0 10px #cbd5e1, 0 0 20px #cbd5e1;
+    }
+}
+
+/* Buttons */
+.buttons button {
+    margin: 8px;
+    padding: 10px 18px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: #1e293b; /* dark blue-gray */
+    color: #cbd5e1;
+}
+
+.buttons button:hover {
+    background-color: #334155;
+}
+
+/* Lap list */
+#laps {
+    margin-top: 20px;
+    list-style: none;
+    max-height: 150px;
+    overflow-y: auto;
+    color: #cbd5e1;
+}
+
+#laps li {
+    padding: 6px;
+    border-bottom: 1px solid #334155;
+}
